@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="110" fill="#111111"/>
+<path d="M100 130q85-35 156 18v230q-71-53-156-18zM412 130q-85-35-156 18v230q71-53 156-18z" fill="#f3d477" stroke="#d9a928" stroke-width="12"/>
+<path d="M256 148v230" stroke="#111111" stroke-width="12"/>
+<text x="256" y="450" font-size="42" text-anchor="middle" fill="#ffffff" font-family="Arial">دراستي</text>
+</svg>
