@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="دراستي منصة تعليمية للمنهج السوداني">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>دراستي | المنهج السوداني</title>
+<style>
+:root{--black:#111;--gold:#d9a928;--gold2:#f3cf69;--bg:#f5f5f5}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:#171717}
+header{background:linear-gradient(135deg,#090909,#252525);color:#fff;padding:22px 18px 28px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:220px;height:220px;border:2px solid #d9a92855;border-radius:50%;left:-80px;top:-120px}
+.top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.brand{font-size:30px;font-weight:900;color:var(--gold2)}.brand small{display:block;color:white;font-size:13px;font-weight:500;margin-top:3px}
+.flag{font-size:27px;background:#fff;border-radius:50%;padding:7px}
+.welcome{margin-top:23px;position:relative;z-index:1}.welcome h1{font-size:22px;margin:0 0 7px}.welcome p{margin:0;color:#ddd;font-size:14px}
+.search{margin:18px 0 0;background:#fff;border-radius:14px;padding:12px 14px;color:#777;display:flex;gap:9px;align-items:center}
+.search input{border:0;outline:0;width:100%;font:inherit;color:#222;background:transparent}
+main{padding:18px 15px 95px;max-width:760px;margin:auto}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 13px}
+.section-title h2{font-size:18px;margin:0}.section-title span{color:#9a7416;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:white;border:1px solid #eee;border-radius:18px;padding:16px 12px;box-shadow:0 4px 14px #00000008;cursor:pointer;transition:.15s}
+.card:active{transform:scale(.98)}.icon{font-size:29px;margin-bottom:9px}.card strong{display:block;font-size:15px}.card small{display:block;color:#777;margin-top:5px;line-height:1.5}
+.gold-card{background:linear-gradient(115deg,#171717,#303030);color:#fff;border:1px solid #b98b1e}.gold-card small{color:#ddd}
+.progress{background:white;border-radius:18px;padding:16px;margin-top:17px}
+.progress-head{display:flex;justify-content:space-between;align-items:center}.progress-head b{font-size:16px}.progress-head span{color:#9a7416;font-weight:bold}
+.bar{height:9px;background:#eee;border-radius:20px;margin:12px 0 7px;overflow:hidden}.bar i{display:block;width:0;height:100%;background:linear-gradient(90deg,#b78310,#f4d477);border-radius:20px}
+.note{font-size:12px;color:#777}
+.panel{display:none;background:#fff;border-radius:20px;padding:18px;margin-top:15px;box-shadow:0 4px 16px #0000000b}
+.panel.active{display:block}.panel h2{margin:0 0 14px;font-size:20px}
+.item{padding:13px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item:last-child{border:0}.item button,.action{border:0;border-radius:10px;padding:9px 13px;background:#171717;color:#f5d16e;font-weight:bold;cursor:pointer}
+.back{background:#f3e7c5;color:#64480b;border:0;padding:9px 13px;border-radius:10px;margin-bottom:12px;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;color:white;display:flex;justify-content:space-around;padding:10px 4px max(10px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0;box-shadow:0 -4px 20px #0002;z-index:4}
+.bottom button{background:none;border:0;color:#ddd;font:inherit;font-size:11px;cursor:pointer}.bottom button b{display:block;font-size:19px;margin-bottom:3px}.bottom button.active{color:#f3c957}
+footer{text-align:center;color:#999;font-size:11px;padding:12px}
+.modal{display:none;position:fixed;inset:0;background:#0009;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}
+.modalbox{background:white;border-radius:20px;padding:20px;max-width:420px;width:100%;max-height:80vh;overflow:auto}.modalbox h3{margin-top:0}.close{float:left;border:0;background:#eee;border-radius:9px;padding:7px 11px}
+.choice{display:block;width:100%;text-align:right;padding:12px;margin:8px 0;border:1px solid #eee;border-radius:12px;background:#fafafa;cursor:pointer;font:inherit}
+.result{padding:12px;border-radius:12px;background:#fff7df;margin-top:12px;line-height:1.8}
+.onboard{position:fixed;inset:0;background:#111e;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.onboard.show{display:flex}.onboard-box{background:#fff;border-radius:22px;padding:22px;width:100%;max-width:430px;box-shadow:0 15px 50px #0005}
+.onboard-box h2{margin:0 0 8px;color:#171717}.onboard-box p{color:#666;line-height:1.7;font-size:14px}
+.onboard-box label{display:block;margin:13px 0 6px;font-size:13px;font-weight:bold}
+.onboard-box input,.onboard-box select{width:100%;padding:12px;border:1px solid #ddd;border-radius:11px;font:inherit;background:#fff}
+.onboard-box .action{width:100%;margin-top:16px;padding:12px}
+.profile-pill{display:inline-block;background:#f8edcf;color:#72520b;padding:7px 11px;border-radius:20px;font-size:12px;margin-top:10px}
+.empty{color:#777;text-align:center;padding:18px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">دراستي <small>المنهج السوداني</small></div><div class="flag" aria-label="علم السودان">🇸🇩</div></div>
+ <div class="welcome"><h1 id="welcomeTitle">أهلاً بيك في دراستي 👋</h1><p id="welcomeText">ذاكر بذكاء، وتقدّم خطوة نحو النجاح.</p><div id="profilePill" class="profile-pill" style="display:none"></div></div>
+ <label class="search" aria-label="البحث">🔎 <input id="searchInput" type="search" placeholder="ابحث عن مادة أو درس..." autocomplete="off"></label>
+</header>
+<main>
+ <div id="home">
+  <div class="section-title"><h2>ماذا تريد أن تدرس؟</h2><span>ابدأ رحلتك</span></div>
+  <div class="grid">
+   <div class="card" onclick="openPanel('subjects')"><div class="icon">📚</div><strong>المواد الدراسية</strong><small>تصفح المواد والدروس</small></div>
+   <div class="card" onclick="openPanel('exams')"><div class="icon">📝</div><strong>الامتحانات السابقة</strong><small>تعرّف على سنوات الامتحانات</small></div>
+   <div class="card" onclick="openPanel('quiz')"><div class="icon">✅</div><strong>الأسئلة اليومية</strong><small>تدرّب على الأسئلة</small></div>
+   <div class="card" onclick="openPanel('lessons')"><div class="icon">🎥</div><strong>الدروس والشروحات</strong><small>قائمة الدروس حسب المادة</small></div>
+   <div class="card" onclick="openPanel('library')"><div class="icon">📖</div><strong>الكتب والامتحانات</strong><small>المكتبة التعليمية</small></div>
+   <div class="card gold-card" onclick="openPanel('assistant')"><div class="icon">🤖</div><strong>المساعد الدراسي</strong><small>اكتب سؤالك واحتفظ به</small></div>
+   <div class="card" onclick="openPanel('subscriptions')"><div class="icon">⭐</div><strong>الاشتراكات</strong><small>تفاصيل الخدمات</small></div>
+  </div>
+  <div class="progress"><div class="progress-head"><b>📊 متابعة مستواك</b><span id="progressLabel">0 درس مكتمل</span></div><div class="bar"><i id="progressBar"></i></div><div class="note">علّم الدروس التي أنهيتها لمتابعة تقدمك على هذا الجهاز.</div></div>
+ </div>
+ <section id="subjects" class="panel"><button class="back" onclick="goHome()">← الرئيسية</button><h2>📚 المواد الدراسية</h2><div id="subjectList"></div></section>
+ <section id="exams" class="panel"><button class="back" onclick="goHome()">← الرئيسية</button><h2>📝 امتحانات الشهادة السودانية</h2><p>اختر السنة. هذه النسخة تعرض قائمة السنوات فقط؛ ملفات الامتحانات الفعلية ستُضاف بعد توفير نسخ موثوقة.</p><div id="examYears"></div></section>
+ <section id="quiz" class="panel"><button class="back" onclick="goHome()">← الرئيسية</button><h2>✅ اختبار تجريبي</h2><p>ما ناتج ٧ × ٨؟</p><button class="choice" onclick="answer(false)">٥٤</button><button class="choice" onclick="answer(true)">٥٦</button><button class="choice" onclick="answer(false)">٦٤</button><div id="quizResult"></div></section>
+ <section id="subscriptions" class="panel"><button class="back" onclick="goHome()">← الرئيسية</button><h2>⭐ الاشتراكات</h2><div class="result"><b>المحتوى الدراسي مجاني في هذه النسخة التجريبية.</b><br>لا توجد حالياً عملية دفع أو تفعيل إلكتروني داخل التطبيق.</div></section>
+ <section id="lessons" class="panel"><button class="back" onclick="goHome()">← الرئيسية</button><h2>🎥 الدروس والشروحات</h2><p>اختر مادة لعرض عناوين دروسها.</p><div id="lessonSubjects"></div></section>
+ <section id="library" class="panel"><button class="back" onclick="goHome()">← الرئيسية</button><h2>📖 المكتبة التعليمية</h2><p>ستُضاف الكتب والملخصات والملفات التعليمية بعد توفير مصادر موثوقة ومسموح باستخدامها.</p><div class="empty">لا توجد ملفات مضافة حالياً.</div></section>
+ <section id="assistant" class="panel"><button class="back" onclick="goHome()">← الرئيسية</button><h2>🤖 المساعد الدراسي</h2><p>اكتب سؤالك واحفظه في سجلّك على هذا الجهاز. هذه النسخة لا ترسل السؤال إلى خدمة ذكاء اصطناعي.</p><textarea id="question" placeholder="اكتب سؤالك الدراسي..." style="width:100%;min-height:90px;border:1px solid #ddd;border-radius:12px;padding:12px;font:inherit"></textarea><button class="action" style="margin-top:10px" onclick="sendQuestion()">حفظ السؤال</button><div id="questionResult"></div></section>
+ <div style="text-align:center;margin-top:15px"><button class="back" onclick="editStudentProfile()">تعديل الملف الدراسي</button></div>
+ <footer>دراستي © 2026 — نسخة تجريبية قابلة للتطوير</footer>
+</main>
+<nav class="bottom">
+ <button class="active" onclick="goHome()"><b>⌂</b>الرئيسية</button><button onclick="openPanel('subjects')"><b>▤</b>المواد</button><button onclick="openPanel('quiz')"><b>✓</b>اختباراتي</button><button onclick="openPanel('library')"><b>▣</b>مكتبتي</button>
+</nav>
+<div class="modal" id="modal"><div class="modalbox"><button class="close" onclick="closeModal()">إغلاق ✕</button><h3 id="modalTitle"></h3><div id="modalBody"></div></div></div>
+<div class="onboard" id="studentSetup"><div class="onboard-box"><div style="font-size:34px">🇸🇩 📚</div><h2>مرحباً بيك في دراستي!</h2><p>جهّز ملفك الدراسي عشان نرتب ليك تجربة المذاكرة.</p><label for="studentName">الاسم أو اللقب</label><input id="studentName" maxlength="30" placeholder="اكتب اسمك أو لقبك"><label for="studentGrade">الصف الدراسي</label><select id="studentGrade"><option>الصف الثالث الثانوي</option><option>الصف الثاني الثانوي</option><option>الصف الأول الثانوي</option><option>مرحلة أخرى</option></select><button class="action" onclick="saveStudentProfile()">ابدأ المذاكرة</button><p style="font-size:11px;margin-bottom:0">يُحفظ الاسم والصف على هذا الجهاز فقط. لا تدخل كلمات مرور أو معلومات حساسة.</p></div></div>
+<script>
+const subjects=['اللغة العربية','اللغة الإنجليزية','الرياضيات','التربية الإسلامية','الفيزياء','الكيمياء','الأحياء','الجغرافيا','التاريخ','الحاسوب'];
+const lessons={
+'اللغة العربية':['النحو والصرف','البلاغة','الأدب والنصوص'],
+'اللغة الإنجليزية':['Grammar','Reading','Writing'],
+'الرياضيات':['الجبر','الهندسة','التفاضل والتكامل'],
+'التربية الإسلامية':['القرآن الكريم','الحديث الشريف','الفقه'],
+'الفيزياء':['الميكانيكا','الكهرباء','الموجات'],
+'الكيمياء':['الكيمياء العضوية','الاتزان الكيميائي','الأحماض والقواعد'],
+'الأحياء':['الخلية','الوراثة','أجهزة جسم الإنسان'],
+'الجغرافيا':['الجغرافيا الطبيعية','جغرافية السودان'],
+'التاريخ':['تاريخ السودان','التاريخ الحديث'],
+'الحاسوب':['مقدمة في الحاسوب','مكونات الحاسوب','نظم التشغيل','الشبكات والإنترنت','قواعد البيانات','البرمجة']
+};
+const $=id=>document.getElementById(id);
+function showModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+function showLessons(subject){
+ const done=JSON.parse(localStorage.getItem('dirasatiDone')||'[]');
+ const rows=(lessons[subject]||[]).map((lesson,i)=>{const key=subject+'|'+lesson;const checked=done.includes(key);return `<div class="item"><div><b>${lesson}</b><br><small>${checked?'تمت المذاكرة':'لم تكتمل بعد'}</small></div><button onclick="toggleLesson(${JSON.stringify(key).replace(/"/g,'&quot;')},this)">${checked?'إلغاء الإكمال':'تمت المذاكرة'}</button></div>`}).join('');
+ showModal(subject,rows||'<p>لا توجد دروس مضافة بعد.</p>');
+}
+function toggleLesson(key,btn){let done=JSON.parse(localStorage.getItem('dirasatiDone')||'[]');if(done.includes(key))done=done.filter(x=>x!==key);else done.push(key);localStorage.setItem('dirasatiDone',JSON.stringify(done));updateProgress();const subject=key.split('|')[0];showLessons(subject)}
+function updateProgress(){const done=JSON.parse(localStorage.getItem('dirasatiDone')||'[]');$('progressLabel').textContent=done.length+' درس مكتمل';const total=Object.values(lessons).flat().length;$('progressBar').style.width=Math.min(100,done.length/total*100)+'%'}
+function buildLists(){
+ $('subjectList').innerHTML=subjects.map(s=>`<div class="item"><b>${s}</b><button onclick="showLessons(${JSON.stringify(s)})">عرض الدروس</button></div>`).join('');
+ $('lessonSubjects').innerHTML=subjects.map(s=>`<div class="item"><b>${s}</b><button onclick="showLessons(${JSON.stringify(s)})">عرض الدروس</button></div>`).join('');
+ $('examYears').innerHTML=Array.from({length:10},(_,i)=>2026-i).map(y=>`<div class="item"><b>امتحانات ${y}</b><button onclick="showModal('امتحانات '+${y},'<p>لم تتم إضافة ملفات موثوقة لهذه السنة بعد.</p>')">عرض</button></div>`).join('');
+}
+function openPanel(id){$('home').style.display='none';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));window.scrollTo(0,0)}
+function goHome(){$('home').style.display='block';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));window.scrollTo(0,0)}
+function answer(ok){$('quizResult').innerHTML='<div class="result">'+(ok?'إجابة صحيحة! أحسنت 🎉':'محاولة جيدة! الإجابة الصحيحة هي ٥٦.')+'</div>'}
+function loadStudentProfile(){try{const p=JSON.parse(localStorage.getItem('dirasatiStudentProfile')||'null');if(!p){$('studentSetup').classList.add('show');return}applyStudentProfile(p)}catch(e){$('studentSetup').classList.add('show')}}
+function saveStudentProfile(){const name=$('studentName').value.trim();if(!name){alert('اكتب الاسم أو اللقب أولاً.');return}const p={name,grade:$('studentGrade').value};localStorage.setItem('dirasatiStudentProfile',JSON.stringify(p));$('studentSetup').classList.remove('show');applyStudentProfile(p)}
+function applyStudentProfile(p){$('welcomeTitle').textContent='أهلاً بيك يا '+p.name+' 👋';$('welcomeText').textContent='نتمنى ليك رحلة مذاكرة موفقة ونجاح كبير!';$('profilePill').textContent=p.grade;$('profilePill').style.display='inline-block'}
+function editStudentProfile(){const p=JSON.parse(localStorage.getItem('dirasatiStudentProfile')||'null');if(p){$('studentName').value=p.name;$('studentGrade').value=p.grade}$('studentSetup').classList.add('show')}
+function sendQuestion(){const q=$('question').value.trim();if(!q){$('questionResult').innerHTML='<div class="result">اكتب سؤالك أولاً.</div>';return}const saved=JSON.parse(localStorage.getItem('dirasatiQuestions')||'[]');saved.unshift({text:q,date:new Date().toLocaleDateString('ar')});localStorage.setItem('dirasatiQuestions',JSON.stringify(saved));$('question').value='';$('questionResult').innerHTML='<div class="result">تم حفظ سؤالك على هذا الجهاز. ربط المساعد الذكي الفعلي يحتاج إلى إعداد خدمة آمنة منفصلة.</div>'}
+$('searchInput').addEventListener('input',e=>{
+ const q=e.target.value.trim().toLowerCase();if(!q){$('searchResults')?.remove();return}
+ let matches=[];subjects.forEach(s=>{if(s.toLowerCase().includes(q))matches.push({title:s,subject:s});(lessons[s]||[]).forEach(l=>{if(l.toLowerCase().includes(q))matches.push({title:l,subject:s})})});
+ let box=$('searchResults');if(!box){box=document.createElement('section');box.id='searchResults';box.className='panel active';$('home').after(box)}
+ box.innerHTML='<h2>نتائج البحث</h2>'+(matches.length?matches.map(m=>`<div class="item"><div><b>${m.title}</b><br><small>${m.subject}</small></div><button onclick="showLessons(${JSON.stringify(m.subject)})">فتح</button></div>`).join(''):'<div class="empty">ما لقينا نتيجة مطابقة.</div>');
+ $('home').style.display='block';document.querySelectorAll('.panel:not(#searchResults)').forEach(p=>p.classList.remove('active'));
+});
+buildLists();updateProgress();loadStudentProfile();
+</script>
+<script>
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));
+</script>
+</body></html>
